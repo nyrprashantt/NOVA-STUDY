@@ -1,0 +1,189 @@
+{
+  "entities": {
+    "Class": {
+      "title": "Class",
+      "description": "A school class level in the CBSE board curriculum.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "description"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "An academic subject aligned with CBSE board guidelines.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "icon": { "type": "string" },
+        "color": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "name", "icon", "color", "description"]
+    },
+    "Chapter": {
+      "title": "Chapter",
+      "description": "A specific chapter under a subject and class.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "classNum": { "type": "number" },
+        "subjectId": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "required": ["id", "title", "classNum", "subjectId", "description"]
+    },
+    "Note": {
+      "title": "Note",
+      "description": "Rich dynamic textbook chapter revision notes with math, diagrams, tables, and questions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "classNum": { "type": "number" },
+        "subjectId": { "type": "string" },
+        "description": { "type": "string" },
+        "sections": { "type": "array" },
+        "isPremium": { "type": "boolean" },
+        "readingTime": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "tableOfContents": { "type": "array" },
+        "summary": { "type": "string" },
+        "quickRevisionBox": { "type": "array" },
+        "commonMistakes": { "type": "array" },
+        "examTips": { "type": "array" },
+        "importantPoints": { "type": "array" },
+        "keyConcepts": { "type": "array" },
+        "images": { "type": "array" },
+        "diagrams": { "type": "array" },
+        "isPublished": { "type": "boolean" }
+      },
+      "required": ["id", "title", "classNum", "subjectId", "description", "sections"]
+    },
+    "PDF": {
+      "title": "PDF",
+      "description": "Associated study materials, syllabus sheets, and PYQs available for download.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "classNum": { "type": "number" },
+        "subjectId": { "type": "string" },
+        "type": { "type": "string" },
+        "size": { "type": "string" },
+        "downloads": { "type": "number" },
+        "downloadUrl": { "type": "string" },
+        "thumbnail": { "type": "string" },
+        "pages": { "type": "number" },
+        "chapter": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "isPopular": { "type": "boolean" }
+      },
+      "required": ["id", "title", "classNum", "subjectId", "type", "size", "downloads", "downloadUrl"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Adaptive chapterwise quizzes supporting single or multiple choice questions with feedback.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "classNum": { "type": "number" },
+        "subjectId": { "type": "string" },
+        "description": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "timeLimit": { "type": "number" },
+        "questions": { "type": "array" }
+      },
+      "required": ["id", "title", "classNum", "subjectId", "description", "difficulty", "questions"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "School board updates, sample paper releases, and general noticeboard announcements.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "content": { "type": "string" },
+        "date": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "author": { "type": "string" }
+      },
+      "required": ["id", "title", "content", "date", "pinned", "author"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "A registered student profile tracking progress, XP, streaks, and quiz submissions.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "streak": { "type": "number" },
+        "xp": { "type": "number" },
+        "completedQuizzes": { "type": "array" },
+        "savedNotes": { "type": "array" },
+        "savedPdfs": { "type": "array" },
+        "dailyChallengeDone": { "type": "string" },
+        "lastActiveDate": { "type": "string" }
+      },
+      "required": ["uid", "email", "displayName", "streak", "xp"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "User specific bookmarked chapter notes or saved study PDFs.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "itemId": { "type": "string" },
+        "itemType": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["id", "userId", "itemId", "itemType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/classes/{classId}": {
+      "schema": "Class",
+      "description": "CBSE Classes (8, 9, 10)"
+    },
+    "/subjects/{subjectId}": {
+      "schema": "Subject",
+      "description": "Syllabus Subjects"
+    },
+    "/chapters/{chapterId}": {
+      "schema": "Chapter",
+      "description": "Textbook Chapters mapping"
+    },
+    "/notes/{noteId}": {
+      "schema": "Note",
+      "description": "Rich Textbook Chapter Notes"
+    },
+    "/pdfs/{pdfId}": {
+      "schema": "PDF",
+      "description": "Downloadable Study Material PDFs"
+    },
+    "/quizzes/{quizId}": {
+      "schema": "Quiz",
+      "description": "Chapterwise Practice Quizzes"
+    },
+    "/announcements/{announcementId}": {
+      "schema": "Announcement",
+      "description": "Dynamic Bulletin Board announcements"
+    },
+    "/users/{userId}": {
+      "schema": "Student",
+      "description": "Student progress tracking records"
+    },
+    "/bookmarks/{bookmarkId}": {
+      "schema": "Bookmark",
+      "description": "Student saved/bookmarked documents"
+    }
+  }
+}

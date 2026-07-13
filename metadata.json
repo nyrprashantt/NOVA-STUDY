@@ -1,0 +1,6 @@
+{
+  "name": "Nova Learn Genius",
+  "description": "Learn Smarter. Score Higher. India's premium mobile-first learning platform for CBSE Class 8, 9, & 10.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
